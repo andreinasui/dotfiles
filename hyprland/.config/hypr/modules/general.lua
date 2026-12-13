@@ -55,8 +55,9 @@ hl.config({
 	},
 
 	render = {
-		-- DP-1 is HDR-capable; don't flip it into HDR when a fullscreen app asks for it.
-		cm_auto_hdr = 0,
+		-- DP-1 is HDR-capable; switch it to HDR only while a fullscreen app (game)
+		-- requests HDR, and back to SDR afterwards.
+		cm_auto_hdr = 1,
 	},
 
 	input = {
