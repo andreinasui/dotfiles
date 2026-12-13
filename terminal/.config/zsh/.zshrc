@@ -31,10 +31,6 @@ typeset -U PATH path
 # Source plugins
 source "$ZDOTDIR/plugins.zsh"
 
-# Theme
-[[ -d "$ZDOTDIR/plugins/themes/powerlevel10k" ]] && \
-  source "$ZDOTDIR/plugins/themes/powerlevel10k/powerlevel10k.zsh-theme"
-
 # ===== Variables defined for certain plugins =====
 # fzf settings. Uses sharkdp/fd for a faster alternative to `find`.
 FZF_CTRL_T_COMMAND='fd --type f --hidden --exclude .git --exclude .cache'
@@ -89,9 +85,24 @@ compinit
 # Source fzf for zsh
 [ -f $HOME/.fzf.zsh ] && source $HOME/.fzf.zsh
 
-# This needs to be at the end of the file
-# To customize prompt, run `p10k configure` or edit $HOME/.config/zsh/.p10k.zsh.
-[[ ! -f $HOME/.config/zsh/.p10k.zsh ]] || source $HOME/.config/zsh/.p10k.zsh
+# Prompt: oh-my-posh. Init late so nothing overrides PROMPT afterwards.
+# Edit ${XDG_CONFIG_HOME:-$HOME/.config}/oh-my-posh/config.json to customize.
+if command -v oh-my-posh >/dev/null 2>&1; then
+  # Export POSH_VPN (interface name) while a VPN interface has an IPv4
+  # address; the prompt shows a lock for it. Must be registered before
+  # oh-my-posh's own precmd so the value is fresh when the prompt renders.
+  _posh_vpn_precmd() {
+    local line
+    POSH_VPN=
+    for line in "${(@f)$(ip -4 -o addr show 2>/dev/null)}"; do
+      [[ ${${(z)line}[2]} == (gpd|wg|*tun|tailscale)<-> ]] && { POSH_VPN=${${(z)line}[2]}; break }
+    done
+    export POSH_VPN
+  }
+  autoload -Uz add-zsh-hook
+  add-zsh-hook precmd _posh_vpn_precmd
+  eval "$(oh-my-posh init zsh --config "${XDG_CONFIG_HOME:-$HOME/.config}/oh-my-posh/config.json")"
+fi
 export PATH=$PATH:$HOME/.spicetify
 
 # opencode

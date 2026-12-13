@@ -17,9 +17,6 @@ if ! zgenom saved; then
     # Add this if you experience issues with missing completions or errors mentioning compdef.
     # zgenom compdef
 
-    # Theme
-    zgenom load romkatv/powerlevel10k powerlevel10k
-
     # Ohmyzsh base library
     zgenom ohmyzsh
 
@@ -32,6 +29,21 @@ if ! zgenom saved; then
     zgenom load zsh-users/zsh-syntax-highlighting
     zgenom load zsh-users/zsh-completions
     zgenom load lukechilds/zsh-better-npm-completion
+
+    # Prompt: oh-my-posh binary from GitHub releases (needs `gh`).
+    # The extension re-checks the release version on every regeneration
+    # (i.e. on autoupdate). The asset is a bare binary, so make it
+    # executable and expose it as `oh-my-posh` ourselves.
+    zgenom load jandamm/zgenom-ext-release
+    omp_asset="posh-linux-${${$(uname -m)/x86_64/amd64}/aarch64/arm64}"
+    zgenom release JanDeDobbeleer/oh-my-posh --pattern "$omp_asset" --no-bin
+    omp_dir="$(zgenom api clone_dir JanDeDobbeleer/oh-my-posh --branch ___release)"
+    if [[ -f "$omp_dir/$omp_asset" ]]; then
+      chmod +x "$omp_dir/$omp_asset"
+      rm -f "$ZGENOM_SOURCE_BIN/oh-my-posh"  # relink after a version bump
+      zgenom bin "$omp_dir" --location "$omp_asset" --name oh-my-posh
+    fi
+    unset omp_asset omp_dir
 
     # save all to init script
     zgenom save

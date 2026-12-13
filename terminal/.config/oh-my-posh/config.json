@@ -1,0 +1,107 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "version": 3,
+  "final_space": true,
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "segments": [
+        {
+          "type": "path",
+          "style": "plain",
+          "foreground": "#0087AF",
+          "options": {
+            "style": "agnoster_short",
+            "max_depth": 3,
+            "home_icon": "~"
+          },
+          "template": "{{ .Path }} "
+        },
+        {
+          "type": "git",
+          "style": "plain",
+          "foreground": "#5FD700",
+          "options": {
+            "fetch_status": true,
+            "fetch_upstream_icon": false,
+            "branch_icon": "",
+            "branch_ahead_icon": "⇡",
+            "branch_behind_icon": "⇣",
+            "branch_identical_icon": ""
+          },
+          "template": "{{ .HEAD }}{{ if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if gt .StashCount 0 }} <#D7AF00>*{{ .StashCount }}</>{{ end }}{{ if .Staging.Changed }} <#D7AF00>+{{ add .Staging.Added .Staging.Modified .Staging.Deleted }}</>{{ end }}{{ if gt (add .Working.Modified .Working.Deleted) 0 }} <#D7AF00>!{{ add .Working.Modified .Working.Deleted }}</>{{ end }}{{ if gt .Working.Untracked 0 }} <#00AFFF>?{{ .Working.Untracked }}</>{{ end }} "
+        },
+        {
+          "type": "text",
+          "style": "plain",
+          "foreground": "#5FD700",
+          "foreground_templates": [
+            "{{ if gt .Code 0 }}#FF0000{{ end }}"
+          ],
+          "template": "❯"
+        }
+      ]
+    },
+    {
+      "type": "rprompt",
+      "segments": [
+        {
+          "type": "status",
+          "style": "plain",
+          "foreground": "#D70000",
+          "template": "✘ {{ .Code }} "
+        },
+        {
+          "type": "executiontime",
+          "style": "plain",
+          "foreground": "#A8A800",
+          "options": {
+            "threshold": 3000,
+            "style": "austin"
+          },
+          "template": "{{ .FormattedMs }} "
+        },
+        {
+          "type": "python",
+          "style": "plain",
+          "foreground": "#00AFAF",
+          "options": {
+            "display_mode": "environment",
+            "fetch_virtual_env": true,
+            "fetch_version": false
+          },
+          "template": " {{ .Venv }} "
+        },
+        {
+          "type": "node",
+          "style": "plain",
+          "foreground": "#70A040",
+          "options": {
+            "display_mode": "files",
+            "fetch_package_manager": false
+          },
+          "template": " {{ .Full }} "
+        },
+        {
+          "type": "text",
+          "style": "plain",
+          "foreground": "#875FAF",
+          "template": "{{ if .Env.CONTAINER_ID }}⬢ {{ .Env.CONTAINER_ID }} {{ end }}"
+        },
+        {
+          "type": "session",
+          "style": "plain",
+          "foreground": "#B2B2B2",
+          "template": "{{ if .SSHSession }}{{ .UserName }}@{{ .HostName }} {{ end }}"
+        },
+        {
+          "type": "text",
+          "style": "plain",
+          "foreground": "#5FD7FF",
+          "template": "{{ if .Env.POSH_VPN }} {{ end }}"
+        }
+      ]
+    }
+  ]
+}
