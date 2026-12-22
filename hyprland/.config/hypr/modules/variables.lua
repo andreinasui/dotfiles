@@ -13,7 +13,6 @@ return {
 
 	browser = "zen-browser",
 	discord = "flatpak run dev.vencord.Vesktop",
-	teams = "flatpak run com.github.IsmaelMartinez.teams_for_linux ",
 	spotify = "flatpak run com.spotify.Client",
 
 	mainMod = "SUPER",

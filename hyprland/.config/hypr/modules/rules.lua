@@ -20,12 +20,6 @@ hl.window_rule({
 
 hl.window_rule({
 	match = {
-		class = "^(.*teams_for_linux.*)$",
-	},
-	workspace = 3,
-})
-hl.window_rule({
-	match = {
 		class = "^(spotify)$",
 	},
 	workspace = 8,

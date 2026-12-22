@@ -12,7 +12,7 @@ M.column_width = 0.5
 
 hl.config({
 	general = {
-		layout = "dwindle",
+		layout = "scrolling",
 	},
 
 	scrolling = {
